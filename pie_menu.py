@@ -635,6 +635,10 @@ class CAMERA_MT_pie_menu(Menu):
                       icon='LOCKVIEW_ON' if view.lock_camera else 'LOCKVIEW_OFF')
         draw_camera_lock_button(grid, cam_obj, text="Lock Camera")
         grid.operator('cameras.select_active_cam', text="Select", icon='RESTRICT_SELECT_OFF')
+        visible = cam_obj.name in context.view_layer.objects and cam_obj.visible_get()
+        op = grid.operator("cam_manager.unhide_camera", text="Show Camera",
+                           icon='HIDE_OFF' if visible else 'HIDE_ON')
+        op.camera_name = cam_obj.name
 
         draw_viewport_tools(box)
 
